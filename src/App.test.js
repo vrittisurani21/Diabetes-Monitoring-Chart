@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('renders diabetes monitoring chart', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByText(/Diabetes Monitoring Chart/i)).toBeInTheDocument();
+  expect(screen.getByText(/Apex Diabetes/i)).toBeInTheDocument();
 });
