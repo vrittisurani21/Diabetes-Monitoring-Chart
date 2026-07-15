@@ -140,7 +140,7 @@ function DateCell({ value, onChange }) {
 
 function Cell({ value, onChange, shaded, notes }) {
   if (notes) {
-    const wordCount = countWords(value);
+    // const wordCount = countWords(value);
     return (
       <td className="notes-cell">
         <textarea
