@@ -103,9 +103,9 @@ function limitWords(text, max = MAX_NOTE_WORDS) {
   return result;
 }
 
-function countWords(text) {
-  return text.trim().split(/\s+/).filter(Boolean).length;
-}
+// function countWords(text) {
+//   return text.trim().split(/\s+/).filter(Boolean).length;
+// }
 
 function normalizePage(page) {
   if (!page || !Array.isArray(page.rows)) return blankPage();
