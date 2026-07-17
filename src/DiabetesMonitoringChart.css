@@ -4,6 +4,8 @@
   font-family: "Noto Sans Gujarati", "Segoe UI", Arial, sans-serif;
   padding: 12px;
   box-sizing: border-box;
+  color-scheme: light;
+  color: #1a1a1a;
 }
 
 .chart-app *,
@@ -49,6 +51,17 @@
   background: #2b6cb0;
   color: #fff;
   border-color: #2b6cb0;
+}
+
+.chart-toolbar button.danger {
+  background: #fff;
+  color: #c53030;
+  border-color: #c53030;
+}
+
+.chart-toolbar button.danger:disabled {
+  color: #c53030;
+  border-color: #e8a8a8;
 }
 
 .chart-toolbar .page-info {
@@ -116,8 +129,10 @@
   font-size: 14px;
   padding: 4px 2px;
   min-width: 0;
-  background: transparent;
+  background: #fff;
+  color: #1a1a1a;
   font-family: inherit;
+  -webkit-text-fill-color: #1a1a1a;
 }
 
 /* ---- table ---- */
@@ -134,7 +149,7 @@
 }
 
 .chart-table .col-date {
-  width: 5%;
+  width: 7.5%;
 }
 
 .chart-table .col-num {
@@ -152,6 +167,8 @@
   padding: 0;
   vertical-align: middle;
   overflow: hidden;
+  background: #fff;
+  color: #1a1a1a;
 }
 
 .chart-table th {
@@ -170,12 +187,17 @@
   background: #d9d9d9;
 }
 
+.chart-table td.shaded input,
+.chart-table td.shaded textarea {
+  background: transparent;
+}
+
 .chart-table input,
 .chart-table textarea {
   width: 100%;
   border: none;
   outline: none;
-  background: transparent;
+  background: #fff;
   text-align: center;
   font-size: 11px;
   padding: 3px 1px;
@@ -183,11 +205,61 @@
   color: #1a1a1a;
   resize: none;
   overflow: hidden;
+  -webkit-text-fill-color: #1a1a1a;
 }
 
-.chart-table .date-input {
-  font-size: 11px;
-  letter-spacing: 0.3px;
+.chart-table .date-cell {
+  position: relative;
+  padding: 0;
+}
+
+.date-picker-wrap {
+  position: relative;
+  width: 100%;
+  min-height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.date-display {
+  display: block;
+  width: 100%;
+  font-size: 10px;
+  line-height: 1.2;
+  padding: 3px 1px;
+  text-align: center;
+  pointer-events: none;
+  white-space: nowrap;
+  color: #1a1a1a;
+}
+
+.date-display-empty {
+  color: #888;
+  font-size: 9px;
+}
+
+.date-native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  opacity: 0;
+  cursor: pointer;
+  color-scheme: light;
+}
+
+.date-native::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
 }
 
 .chart-table .notes-cell {
@@ -223,6 +295,24 @@
     padding: 8px;
   }
 
+  .chart-toolbar {
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .chart-toolbar button {
+    padding: 10px 12px;
+    font-size: 13px;
+    flex: 1 1 calc(50% - 6px);
+    min-width: 0;
+  }
+
+  .chart-toolbar .page-info {
+    flex: 1 1 100%;
+    order: -1;
+    padding-bottom: 4px;
+  }
+
   .chart-sheet {
     padding: 10px 8px;
   }
@@ -232,7 +322,7 @@
   }
 
   .chart-table {
-    min-width: 680px;
+    min-width: 720px;
   }
 
   .chart-table input,
@@ -241,8 +331,17 @@
     padding: 5px 2px;
   }
 
-  .chart-table .date-input {
-    font-size: 14px;
+  .date-display {
+    font-size: 12px;
+    padding: 5px 2px;
+  }
+
+  .date-display-empty {
+    font-size: 10px;
+  }
+
+  .date-picker-wrap {
+    min-height: 30px;
   }
 
   .chart-table .notes-input {
@@ -256,6 +355,29 @@
 
   .chart-meta input {
     font-size: 16px;
+  }
+}
+
+/* ---- tablet ---- */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .chart-app {
+    padding: 10px;
+  }
+
+  .chart-toolbar {
+    max-width: 100%;
+  }
+
+  .chart-sheet {
+    max-width: 100%;
+  }
+
+  .chart-table {
+    min-width: 100%;
+  }
+
+  .date-display {
+    font-size: 10px;
   }
 }
 
@@ -274,6 +396,8 @@
     padding: 0 !important;
     background: #fff !important;
     overflow: hidden;
+    color-scheme: light !important;
+    color: #000 !important;
   }
 
   .no-print,
@@ -286,10 +410,12 @@
   }
 
   .chart-app {
-    background: #fff;
+    background: #fff !important;
     padding: 0;
     min-height: 0;
     height: 287mm;
+    color-scheme: light !important;
+    color: #000 !important;
   }
 
   .chart-sheet {
@@ -305,6 +431,8 @@
     page-break-inside: avoid;
     display: flex;
     flex-direction: column;
+    background: #fff !important;
+    color: #000 !important;
   }
 
   .chart-header {
@@ -350,6 +478,9 @@
     text-align: left;
     min-height: 5mm;
     display: inline-block;
+    color: #000 !important;
+    background: transparent !important;
+    -webkit-text-fill-color: #000 !important;
   }
 
   .table-wrap {
@@ -381,6 +512,7 @@
     padding: 0.5mm 0.3mm;
     line-height: 1.1;
     background: #f0f0f0 !important;
+    color: #000 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -388,19 +520,33 @@
   .chart-table th.shaded,
   .chart-table td.shaded {
     background: #d9d9d9 !important;
+    color: #000 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
-  .chart-table td {
+  .chart-table td:not(.shaded) {
     padding: 0;
     vertical-align: middle;
     overflow: visible;
-    height: calc((287mm - 52mm) / 30);
+    height: calc((287mm - 52mm) / 31);
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .chart-table td.shaded {
+    padding: 0;
+    vertical-align: middle;
+    overflow: visible;
+    height: calc((287mm - 52mm) / 31);
+    background: #d9d9d9 !important;
+    color: #000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   .chart-table tbody tr {
-    height: calc((287mm - 52mm) / 30);
+    height: calc((287mm - 52mm) / 31);
   }
 
   .chart-table .print-only {
@@ -414,6 +560,9 @@
     white-space: normal;
     word-break: break-word;
     overflow: visible;
+    color: #000 !important;
+    background: transparent !important;
+    -webkit-text-fill-color: #000 !important;
   }
 
   .chart-table .print-only:empty::after {
@@ -432,5 +581,109 @@
     word-break: break-word;
     overflow: visible;
     min-height: 1.2em;
+    color: #000 !important;
+    background: transparent !important;
+    -webkit-text-fill-color: #000 !important;
   }
+}
+
+/* ---- PDF export: mirror print layout for html2pdf capture ---- */
+.chart-app.pdf-export-mode .no-print,
+.chart-app.pdf-export-mode .screen-only {
+  display: none !important;
+}
+
+.chart-app.pdf-export-mode .print-only {
+  display: block !important;
+  color: #000 !important;
+  background: transparent !important;
+  -webkit-text-fill-color: #000 !important;
+}
+
+.chart-app.pdf-export-mode {
+  background: #fff !important;
+  color: #000 !important;
+  color-scheme: light !important;
+}
+
+.chart-app.pdf-export-mode .chart-sheet {
+  border: 2px solid #000;
+  box-shadow: none;
+  width: 200mm;
+  height: 287mm;
+  min-height: 287mm;
+  max-height: 287mm;
+  margin: 0 auto;
+  padding: 4mm 4mm 3mm;
+  background: #fff !important;
+  color: #000 !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-app.pdf-export-mode .chart-table th {
+  background: #f0f0f0 !important;
+  color: #000 !important;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.chart-app.pdf-export-mode .chart-table th.shaded {
+  background: #d9d9d9 !important;
+  color: #000 !important;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.chart-app.pdf-export-mode .chart-table td:not(.shaded) {
+  background: #fff !important;
+  color: #000 !important;
+  height: calc((287mm - 52mm) / 31);
+}
+
+.chart-app.pdf-export-mode .chart-table td.shaded {
+  background: #d9d9d9 !important;
+  color: #000 !important;
+  height: calc((287mm - 52mm) / 31);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.chart-app.pdf-export-mode .chart-table tbody tr {
+  height: calc((287mm - 52mm) / 31);
+}
+
+.chart-app.pdf-export-mode .chart-table .print-only {
+  display: block !important;
+  width: 100%;
+  min-height: 1.2em;
+  font-size: 7pt;
+  line-height: 1.1;
+  padding: 0.4mm 0.5mm;
+  text-align: center;
+  color: #000 !important;
+  background: transparent !important;
+  -webkit-text-fill-color: #000 !important;
+}
+
+.chart-app.pdf-export-mode .chart-table .notes-print {
+  text-align: left;
+  padding: 0.4mm 1mm;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #000 !important;
+  background: transparent !important;
+  -webkit-text-fill-color: #000 !important;
+}
+
+.chart-app.pdf-export-mode .meta-print {
+  border-bottom: 1px solid #000;
+  min-width: 45mm;
+  padding: 0 2mm 1mm;
+  text-align: left;
+  min-height: 5mm;
+  display: inline-block;
+  color: #000 !important;
+  background: transparent !important;
+  -webkit-text-fill-color: #000 !important;
 }

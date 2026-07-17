@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
+import html2pdf from 'html2pdf.js';
 import './DiabetesMonitoringChart.css';
 
-const ROWS_PER_PAGE = 30;
+const ROWS_PER_PAGE = 31;
 const MAX_NOTE_WORDS = 10;
 const CLINIC = {
   name: 'Apex Diabetes - Thyroid and Hormone Clinic',
@@ -57,32 +58,29 @@ function isOldDayFormat(value) {
   return /^\d+\s*-?\s*$/.test(String(value || '').trim());
 }
 
-function toDdMm(value) {
+function toIsoDate(value) {
   if (!value || isOldDayFormat(value)) return '';
   const v = String(value).trim();
-  if (/^\d{4}-\d{2}-\d{2}$/.test(v)) {
-    const [, month, day] = v.split('-');
-    return `${day}/${month}`;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
+  const ddMmYyyy = v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (ddMmYyyy) {
+    const [, day, month, year] = ddMmYyyy;
+    return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
   }
-  if (/^\d{1,2}\/\d{1,2}$/.test(v)) return v;
+  const ddMm = v.match(/^(\d{1,2})\/(\d{1,2})$/);
+  if (ddMm) {
+    const [, day, month] = ddMm;
+    const year = new Date().getFullYear();
+    return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
+  }
   return '';
 }
 
-function formatDdMmInput(raw) {
-  const digits = raw.replace(/\D/g, '').slice(0, 4);
-  if (digits.length <= 2) return digits;
-  return `${digits.slice(0, 2)}/${digits.slice(2)}`;
-}
-
-function padDdMm(value) {
-  const match = String(value).trim().match(/^(\d{1,2})\/(\d{1,2})$/);
-  if (!match) return value;
-  return `${match[1].padStart(2, '0')}/${match[2].padStart(2, '0')}`;
-}
-
-function displayDdMm(value) {
-  const padded = padDdMm(value);
-  return padded || value;
+function displayDdMmYyyy(value) {
+  const iso = toIsoDate(value);
+  if (!iso) return '';
+  const [year, month, day] = iso.split('-');
+  return `${day}/${month}/${year}`;
 }
 
 function limitWords(text, max = MAX_NOTE_WORDS) {
@@ -111,7 +109,7 @@ function normalizePage(page) {
   if (!page || !Array.isArray(page.rows)) return blankPage();
   const rows = page.rows.slice(0, ROWS_PER_PAGE).map((row) => ({
     ...row,
-    date: padDdMm(toDdMm(row.date)) || toDdMm(row.date),
+    date: toIsoDate(row.date),
     notes: limitWords(row.notes || ''),
   }));
   while (rows.length < ROWS_PER_PAGE) {
@@ -121,19 +119,24 @@ function normalizePage(page) {
 }
 
 function DateCell({ value, onChange }) {
+  const iso = toIsoDate(value);
+  const display = displayDdMmYyyy(value);
+
   return (
     <td className="date-cell">
-      <input
-        type="text"
-        className="date-input screen-only"
-        inputMode="numeric"
-        placeholder="dd/mm"
-        maxLength={5}
-        value={value}
-        onChange={(e) => onChange(formatDdMmInput(e.target.value))}
-        onBlur={() => onChange(padDdMm(value) || value)}
-      />
-      <span className="print-only">{displayDdMm(value)}</span>
+      <div className="date-picker-wrap screen-only">
+        <span className={`date-display${display ? '' : ' date-display-empty'}`}>
+          {display || 'dd/mm/yyyy'}
+        </span>
+        <input
+          type="date"
+          className="date-native"
+          value={iso}
+          onChange={(e) => onChange(e.target.value)}
+          aria-label="Select date"
+        />
+      </div>
+      <span className="print-only">{display}</span>
     </td>
   );
 }
@@ -241,7 +244,9 @@ export default function DiabetesMonitoringChart() {
   const [pageIds, setPageIds] = useState([]);
   const [current, setCurrent] = useState(0);
   const [page, setPage] = useState(blankPage());
+  const [downloading, setDownloading] = useState(false);
   const saveTimer = useRef(null);
+  const chartAppRef = useRef(null);
 
   useEffect(() => {
     let ids = loadJson('chart-page-ids', []);
@@ -292,16 +297,54 @@ export default function DiabetesMonitoringChart() {
     setCurrent(nextIds.length - 1);
   };
 
-  const clearPage = () => {
+  const deletePage = () => {
+    if (pageIds.length <= 1) return;
     // eslint-disable-next-line no-restricted-globals
-    if (!confirm('Clear all entries on this page?')) return;
-    const cleared = blankPage();
-    setPage(cleared);
-    if (pageIds[current]) saveJson(`chart-page-${pageIds[current]}`, cleared);
+    if (!confirm('Delete this page? This cannot be undone.')) return;
+
+    const id = pageIds[current];
+    const nextIds = pageIds.filter((_, i) => i !== current);
+    localStorage.removeItem(`chart-page-${id}`);
+    saveJson('chart-page-ids', nextIds);
+    setPageIds(nextIds);
+    setCurrent(Math.min(current, nextIds.length - 1));
+  };
+
+  const downloadPdf = async () => {
+    const sheet = chartAppRef.current?.querySelector('.chart-sheet');
+    if (!sheet || downloading) return;
+
+    setDownloading(true);
+    chartAppRef.current?.classList.add('pdf-export-mode');
+
+    const patient = (page.patient || 'patient').trim().replace(/[^\w\s-]/g, '');
+    const month = (page.month || 'chart').trim().replace(/[^\w\s-]/g, '');
+    const filename = `diabetes-chart-${patient || 'patient'}-${month || 'chart'}.pdf`;
+
+    try {
+      await html2pdf()
+        .set({
+          margin: [5, 5, 5, 5],
+          filename,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: {
+            scale: 2,
+            backgroundColor: '#ffffff',
+            useCORS: true,
+          },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+          pagebreak: { mode: ['avoid-all', 'css', 'legacy'] },
+        })
+        .from(sheet)
+        .save();
+    } finally {
+      chartAppRef.current?.classList.remove('pdf-export-mode');
+      setDownloading(false);
+    }
   };
 
   return (
-    <div className="chart-app">
+    <div className="chart-app" ref={chartAppRef}>
       <div className="chart-toolbar no-print">
         <button type="button" onClick={() => setCurrent((c) => Math.max(0, c - 1))} disabled={current === 0}>
           ◀
@@ -319,11 +362,16 @@ export default function DiabetesMonitoringChart() {
         <button type="button" onClick={addNewPage}>
           + New Page
         </button>
-        <button type="button" onClick={clearPage}>
-          Clear
+        <button
+          type="button"
+          className="danger"
+          onClick={deletePage}
+          disabled={pageIds.length <= 1}
+        >
+          Delete Page
         </button>
-        <button type="button" className="primary" onClick={() => window.print()}>
-          Print
+        <button type="button" className="primary" onClick={downloadPdf} disabled={downloading}>
+          {downloading ? 'Downloading…' : 'Download Page'}
         </button>
       </div>
 
