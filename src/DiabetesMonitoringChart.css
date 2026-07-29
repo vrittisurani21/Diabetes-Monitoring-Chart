@@ -604,21 +604,41 @@
   background: #fff !important;
   color: #000 !important;
   color-scheme: light !important;
+  width: 756px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
 }
 
 .chart-app.pdf-export-mode .chart-sheet {
   border: 2px solid #000;
   box-shadow: none;
-  width: 200mm;
-  height: 287mm;
-  min-height: 287mm;
-  max-height: 287mm;
-  margin: 0 auto;
-  padding: 4mm 4mm 3mm;
+  width: 756px !important;
+  height: 1084px !important;
+  min-height: 1084px !important;
+  max-height: 1084px !important;
+  margin: 0 !important;
+  padding: 15px 15px 11px !important;
   background: #fff !important;
   color: #000 !important;
-  display: flex;
-  flex-direction: column;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+.chart-app.pdf-export-mode .table-wrap {
+  flex: 1 1 auto !important;
+  overflow: hidden !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.chart-app.pdf-export-mode .chart-table {
+  min-width: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  font-size: 7pt !important;
 }
 
 .chart-app.pdf-export-mode .chart-table th {
@@ -638,19 +658,19 @@
 .chart-app.pdf-export-mode .chart-table td:not(.shaded) {
   background: #fff !important;
   color: #000 !important;
-  height: calc((287mm - 52mm) / 31);
+  height: calc((1084px - 196px) / 31) !important;
 }
 
 .chart-app.pdf-export-mode .chart-table td.shaded {
   background: #d9d9d9 !important;
   color: #000 !important;
-  height: calc((287mm - 52mm) / 31);
+  height: calc((1084px - 196px) / 31) !important;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
 
 .chart-app.pdf-export-mode .chart-table tbody tr {
-  height: calc((287mm - 52mm) / 31);
+  height: calc((1084px - 196px) / 31) !important;
 }
 
 .chart-app.pdf-export-mode .chart-table .print-only {

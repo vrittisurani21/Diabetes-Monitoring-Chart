@@ -1,8 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import html2pdf from 'html2pdf.js';
+import { jsPDF } from 'jspdf';
 import './DiabetesMonitoringChart.css';
 
 const ROWS_PER_PAGE = 31;
+const PDF_SHEET_WIDTH = 756;
+const PDF_SHEET_HEIGHT = 1084;
 const MAX_NOTE_WORDS = 10;
 const CLINIC = {
   name: 'Apex Diabetes - Thyroid and Hormone Clinic',
@@ -322,21 +325,38 @@ export default function DiabetesMonitoringChart() {
     const filename = `diabetes-chart-${patient || 'patient'}-${month || 'chart'}.pdf`;
 
     try {
-      await html2pdf()
+      await new Promise((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(resolve));
+      });
+
+      const canvas = await html2pdf()
         .set({
-          margin: [5, 5, 5, 5],
-          filename,
-          image: { type: 'jpeg', quality: 0.98 },
+          margin: 0,
           html2canvas: {
             scale: 2,
             backgroundColor: '#ffffff',
             useCORS: true,
+            width: PDF_SHEET_WIDTH,
+            height: PDF_SHEET_HEIGHT,
+            windowWidth: PDF_SHEET_WIDTH,
+            scrollX: 0,
+            scrollY: 0,
           },
-          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-          pagebreak: { mode: ['avoid-all', 'css', 'legacy'] },
         })
         .from(sheet)
-        .save();
+        .toCanvas()
+        .get('canvas');
+
+      const imgData = canvas.toDataURL('image/jpeg', 0.98);
+      const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const pageHeight = pdf.internal.pageSize.getHeight();
+      const margin = 5;
+      const contentWidth = pageWidth - margin * 2;
+      const contentHeight = pageHeight - margin * 2;
+
+      pdf.addImage(imgData, 'JPEG', margin, margin, contentWidth, contentHeight);
+      pdf.save(filename);
     } finally {
       chartAppRef.current?.classList.remove('pdf-export-mode');
       setDownloading(false);
