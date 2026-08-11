@@ -18,7 +18,7 @@
   display: none;
 }
 
-/* ---- toolbar ---- */
+/* Toolbar */
 .chart-toolbar {
   max-width: 210mm;
   margin: 0 auto 12px;
@@ -70,7 +70,7 @@
   text-align: center;
 }
 
-/* ---- printable sheet (A4) ---- */
+/* Printable Sheet */
 .chart-sheet {
   max-width: 210mm;
   margin: 0 auto;
@@ -132,13 +132,11 @@
   background: #fff;
   color: #1a1a1a;
   font-family: inherit;
-  -webkit-text-fill-color: #1a1a1a;
 }
 
-/* ---- table ---- */
+/* Table */
 .table-wrap {
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
 }
 
 .chart-table {
@@ -148,17 +146,9 @@
   font-size: 10px;
 }
 
-.chart-table .col-date {
-  width: 7.5%;
-}
-
-.chart-table .col-num {
-  width: 5.2%;
-}
-
-.chart-table .col-notes {
-  width: 18%;
-}
+.chart-table .col-date { width: 8.5%; }
+.chart-table .col-num { width: 5.3%; }
+.chart-table .col-notes { width: 22.6%; }
 
 .chart-table th,
 .chart-table td {
@@ -179,10 +169,7 @@
   padding: 2px 1px;
 }
 
-.chart-table th.shaded {
-  background: #d9d9d9;
-}
-
+.chart-table th.shaded,
 .chart-table td.shaded {
   background: #d9d9d9;
 }
@@ -205,7 +192,6 @@
   color: #1a1a1a;
   resize: none;
   overflow: hidden;
-  -webkit-text-fill-color: #1a1a1a;
 }
 
 .chart-table .date-cell {
@@ -249,17 +235,6 @@
   border: none;
   opacity: 0;
   cursor: pointer;
-  color-scheme: light;
-}
-
-.date-native::-webkit-calendar-picker-indicator {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  cursor: pointer;
 }
 
 .chart-table .notes-cell {
@@ -270,440 +245,156 @@
 
 .chart-table .notes-input {
   text-align: left;
-  padding: 3px 4px 14px;
+  padding: 3px 4px;
   line-height: 1.2;
   min-height: 22px;
-  field-sizing: content;
-}
-
-.chart-table .notes-count {
-  position: absolute;
-  right: 3px;
-  bottom: 1px;
-  font-size: 8px;
-  color: #888;
-  pointer-events: none;
 }
 
 .chart-table tbody tr {
   height: 22px;
 }
 
-/* ---- mobile ---- */
-@media (max-width: 768px) {
-  .chart-app {
-    padding: 8px;
-  }
-
-  .chart-toolbar {
-    padding: 8px;
-    gap: 6px;
-  }
-
-  .chart-toolbar button {
-    padding: 10px 12px;
-    font-size: 13px;
-    flex: 1 1 calc(50% - 6px);
-    min-width: 0;
-  }
-
-  .chart-toolbar .page-info {
-    flex: 1 1 100%;
-    order: -1;
-    padding-bottom: 4px;
-  }
-
-  .chart-sheet {
-    padding: 10px 8px;
-  }
-
-  .chart-header h1 {
-    font-size: 17px;
-  }
-
-  .chart-table {
-    min-width: 720px;
-  }
-
-  .chart-table input,
-  .chart-table textarea {
-    font-size: 14px;
-    padding: 5px 2px;
-  }
-
-  .date-display {
-    font-size: 12px;
-    padding: 5px 2px;
-  }
-
-  .date-display-empty {
-    font-size: 10px;
-  }
-
-  .date-picker-wrap {
-    min-height: 30px;
-  }
-
-  .chart-table .notes-input {
-    font-size: 14px;
-    padding: 5px 4px;
-  }
-
-  .chart-table tbody tr {
-    height: 30px;
-  }
-
-  .chart-meta input {
-    font-size: 16px;
-  }
-}
-
-/* ---- tablet ---- */
-@media (min-width: 769px) and (max-width: 1024px) {
-  .chart-app {
-    padding: 10px;
-  }
-
-  .chart-toolbar {
-    max-width: 100%;
-  }
-
-  .chart-sheet {
-    max-width: 100%;
-  }
-
-  .chart-table {
-    min-width: 100%;
-  }
-
-  .date-display {
-    font-size: 10px;
-  }
-}
-
-/* ---- print: one A4 page, match paper form ---- */
-@media print {
-  @page {
-    size: A4 portrait;
-    margin: 5mm;
-  }
-
-  html,
-  body {
-    width: 210mm;
-    height: 297mm;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #fff !important;
-    overflow: hidden;
-    color-scheme: light !important;
-    color: #000 !important;
-  }
-
-  .no-print,
-  .screen-only {
-    display: none !important;
-  }
-
-  .print-only {
-    display: block !important;
-  }
-
-  .chart-app {
-    background: #fff !important;
-    padding: 0;
-    min-height: 0;
-    height: 287mm;
-    color-scheme: light !important;
-    color: #000 !important;
-  }
-
-  .chart-sheet {
-    border: 2px solid #000;
-    box-shadow: none;
-    width: 200mm;
-    height: 287mm;
-    min-height: 287mm;
-    max-height: 287mm;
-    margin: 0;
-    padding: 4mm 4mm 3mm;
-    page-break-after: always;
-    page-break-inside: avoid;
-    display: flex;
-    flex-direction: column;
-    background: #fff !important;
-    color: #000 !important;
-  }
-
-  .chart-header {
-    flex-shrink: 0;
-    padding-bottom: 2mm;
-    margin-bottom: 1mm;
-  }
-
-  .chart-header h1 {
-    font-size: 16pt;
-    margin: 0;
-    line-height: 1.15;
-  }
-
-  .chart-header .phone {
-    font-size: 10pt;
-    margin: 1mm 0 0;
-  }
-
-  .chart-title {
-    flex-shrink: 0;
-    font-size: 11pt;
-    padding: 1.5mm 0 2mm;
-    margin-bottom: 2mm;
-  }
-
-  .chart-meta {
-    flex-shrink: 0;
-    font-size: 10pt;
-    margin-bottom: 2mm;
-    gap: 12mm;
-  }
-
-  .chart-meta label {
-    flex: 0 1 auto;
-    gap: 3mm;
-  }
-
-  .meta-print {
-    border-bottom: 1px solid #000;
-    min-width: 45mm;
-    padding: 0 2mm 1mm;
-    text-align: left;
-    min-height: 5mm;
-    display: inline-block;
-    color: #000 !important;
-    background: transparent !important;
-    -webkit-text-fill-color: #000 !important;
-  }
-
-  .table-wrap {
-    flex: 1 1 auto;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-  }
-
-  .chart-table {
-    width: 100%;
-    height: 100%;
-    font-size: 7pt;
-    min-width: 0 !important;
-  }
-
-  .chart-table thead {
-    display: table-header-group;
-  }
-
-  .chart-table tbody {
-    display: table-row-group;
-    height: 100%;
-  }
-
-  .chart-table th {
-    font-size: 6.5pt;
-    padding: 0.5mm 0.3mm;
-    line-height: 1.1;
-    background: #f0f0f0 !important;
-    color: #000 !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-
-  .chart-table th.shaded,
-  .chart-table td.shaded {
-    background: #d9d9d9 !important;
-    color: #000 !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-
-  .chart-table td:not(.shaded) {
-    padding: 0;
-    vertical-align: middle;
-    overflow: visible;
-    height: calc((287mm - 52mm) / 31);
-    background: #fff !important;
-    color: #000 !important;
-  }
-
-  .chart-table td.shaded {
-    padding: 0;
-    vertical-align: middle;
-    overflow: visible;
-    height: calc((287mm - 52mm) / 31);
-    background: #d9d9d9 !important;
-    color: #000 !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-
-  .chart-table tbody tr {
-    height: calc((287mm - 52mm) / 31);
-  }
-
-  .chart-table .print-only {
-    display: block !important;
-    width: 100%;
-    min-height: 1.2em;
-    font-size: 7pt;
-    line-height: 1.1;
-    padding: 0.4mm 0.5mm;
-    text-align: center;
-    white-space: normal;
-    word-break: break-word;
-    overflow: visible;
-    color: #000 !important;
-    background: transparent !important;
-    -webkit-text-fill-color: #000 !important;
-  }
-
-  .chart-table .print-only:empty::after {
-    content: "\00a0";
-  }
-
-  .chart-table .notes-cell {
-    text-align: left;
-    vertical-align: top;
-  }
-
-  .chart-table .notes-print {
-    text-align: left;
-    padding: 0.4mm 1mm;
-    white-space: pre-wrap;
-    word-break: break-word;
-    overflow: visible;
-    min-height: 1.2em;
-    color: #000 !important;
-    background: transparent !important;
-    -webkit-text-fill-color: #000 !important;
-  }
-}
-
-/* ---- PDF export: mirror print layout for html2pdf capture ---- */
+/* PDF Export Capture Rules */
 .chart-app.pdf-export-mode .no-print,
 .chart-app.pdf-export-mode .screen-only {
   display: none !important;
 }
 
 .chart-app.pdf-export-mode .print-only {
-  display: block !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   color: #000 !important;
   background: transparent !important;
-  -webkit-text-fill-color: #000 !important;
 }
 
 .chart-app.pdf-export-mode {
   background: #fff !important;
-  color: #000 !important;
-  color-scheme: light !important;
-  width: 756px !important;
-  min-height: 0 !important;
+  width: 800px !important;
+  min-width: 800px !important;
+  max-width: 800px !important;
+  height: 1130px !important;
+  min-height: 1130px !important;
+  max-height: 1130px !important;
   padding: 0 !important;
   margin: 0 auto !important;
+  overflow: hidden !important;
 }
 
 .chart-app.pdf-export-mode .chart-sheet {
-  border: 2px solid #000;
-  box-shadow: none;
-  width: 756px !important;
-  height: 1084px !important;
-  min-height: 1084px !important;
-  max-height: 1084px !important;
+  border: 2px solid #000 !important;
+  box-shadow: none !important;
+  width: 800px !important;
+  height: 1130px !important;
   margin: 0 !important;
-  padding: 15px 15px 11px !important;
+  padding: 8px 10px !important;
   background: #fff !important;
-  color: #000 !important;
   display: flex !important;
   flex-direction: column !important;
+  justify-content: flex-start !important;
   overflow: hidden !important;
 }
 
-.chart-app.pdf-export-mode .table-wrap {
-  flex: 1 1 auto !important;
-  overflow: hidden !important;
-  min-height: 0 !important;
+.chart-app.pdf-export-mode .chart-header {
+  height: 38px !important;
+  border-bottom: 2px solid #000 !important;
+  padding-bottom: 2px !important;
+  margin-bottom: 3px !important;
+  text-align: center !important;
+}
+
+.chart-app.pdf-export-mode .chart-header h1 {
+  font-size: 16px !important;
+  line-height: 1.1 !important;
+  margin: 0 !important;
+  font-weight: 700 !important;
+}
+
+.chart-app.pdf-export-mode .chart-header .phone {
+  font-size: 11px !important;
+  line-height: 1.1 !important;
+  margin: 2px 0 0 !important;
+  font-weight: 700 !important;
+}
+
+.chart-app.pdf-export-mode .chart-title {
+  height: 20px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  border-bottom: 1px solid #000 !important;
+  padding: 2px 0 !important;
+  margin-bottom: 4px !important;
+  text-align: center !important;
+}
+
+.chart-app.pdf-export-mode .chart-meta {
+  height: 20px !important;
+  font-size: 11px !important;
+  margin-bottom: 4px !important;
   display: flex !important;
-  flex-direction: column !important;
-}
-
-.chart-app.pdf-export-mode .chart-table {
-  min-width: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  font-size: 7pt !important;
-}
-
-.chart-app.pdf-export-mode .chart-table th {
-  background: #f0f0f0 !important;
-  color: #000 !important;
-  -webkit-print-color-adjust: exact;
-  print-color-adjust: exact;
-}
-
-.chart-app.pdf-export-mode .chart-table th.shaded {
-  background: #d9d9d9 !important;
-  color: #000 !important;
-  -webkit-print-color-adjust: exact;
-  print-color-adjust: exact;
-}
-
-.chart-app.pdf-export-mode .chart-table td:not(.shaded) {
-  background: #fff !important;
-  color: #000 !important;
-  height: calc((1084px - 196px) / 31) !important;
-}
-
-.chart-app.pdf-export-mode .chart-table td.shaded {
-  background: #d9d9d9 !important;
-  color: #000 !important;
-  height: calc((1084px - 196px) / 31) !important;
-  -webkit-print-color-adjust: exact;
-  print-color-adjust: exact;
-}
-
-.chart-app.pdf-export-mode .chart-table tbody tr {
-  height: calc((1084px - 196px) / 31) !important;
-}
-
-.chart-app.pdf-export-mode .chart-table .print-only {
-  display: block !important;
-  width: 100%;
-  min-height: 1.2em;
-  font-size: 7pt;
-  line-height: 1.1;
-  padding: 0.4mm 0.5mm;
-  text-align: center;
-  color: #000 !important;
-  background: transparent !important;
-  -webkit-text-fill-color: #000 !important;
-}
-
-.chart-app.pdf-export-mode .chart-table .notes-print {
-  text-align: left;
-  padding: 0.4mm 1mm;
-  white-space: pre-wrap;
-  word-break: break-word;
-  color: #000 !important;
-  background: transparent !important;
-  -webkit-text-fill-color: #000 !important;
+  gap: 16px !important;
 }
 
 .chart-app.pdf-export-mode .meta-print {
-  border-bottom: 1px solid #000;
-  min-width: 45mm;
-  padding: 0 2mm 1mm;
-  text-align: left;
-  min-height: 5mm;
-  display: inline-block;
+  border-bottom: 1px solid #000 !important;
+  min-width: 140px !important;
+  padding: 0 4px !important;
+  text-align: left !important;
+  display: inline-block !important;
   color: #000 !important;
-  background: transparent !important;
-  -webkit-text-fill-color: #000 !important;
+}
+
+.chart-app.pdf-export-mode .table-wrap {
+  height: 1020px !important;
+  overflow: hidden !important;
+}
+
+.chart-app.pdf-export-mode .chart-table {
+  width: 100 !important;
+  height: 100% !important;
+  table-layout: fixed !important;
+  border-collapse: collapse !important;
+  font-size: 7.5pt !important;
+}
+
+.chart-app.pdf-export-mode .chart-table th {
+  font-size: 6.5pt !important;
+  line-height: 1.05 !important;
+  padding: 1px 0 !important;
+  background: #f0f0f0 !important;
+  color: #000 !important;
+  border: 1px solid #000 !important;
+}
+
+.chart-app.pdf-export-mode .chart-table th.shaded,
+.chart-app.pdf-export-mode .chart-table td.shaded {
+  background: #d9d9d9 !important;
+}
+
+.chart-app.pdf-export-mode .chart-table tbody tr {
+  height: 31px !important;
+}
+
+.chart-app.pdf-export-mode .chart-table td {
+  height: 31px !important;
+  border: 1px solid #000 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  vertical-align: middle !important;
+}
+
+.chart-app.pdf-export-mode .chart-table .print-only {
+  font-size: 7.5pt !important;
+  text-align: center !important;
+}
+
+.chart-app.pdf-export-mode .chart-table .notes-print {
+  display: block !important;
+  text-align: left !important;
+  padding: 2px 3px !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+  font-size: 6.5pt !important;
+  line-height: 1.1 !important;
+  max-height: 100% !important;
 }

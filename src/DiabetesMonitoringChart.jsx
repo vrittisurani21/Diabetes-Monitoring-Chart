@@ -1,11 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
-import html2pdf from 'html2pdf.js';
+import html2canvas from 'html2canvas';
 import { jsPDF } from 'jspdf';
 import './DiabetesMonitoringChart.css';
 
 const ROWS_PER_PAGE = 31;
-const PDF_SHEET_WIDTH = 756;
-const PDF_SHEET_HEIGHT = 1084;
 const MAX_NOTE_WORDS = 10;
 const CLINIC = {
   name: 'Apex Diabetes - Thyroid and Hormone Clinic',
@@ -104,10 +102,6 @@ function limitWords(text, max = MAX_NOTE_WORDS) {
   return result;
 }
 
-// function countWords(text) {
-//   return text.trim().split(/\s+/).filter(Boolean).length;
-// }
-
 function normalizePage(page) {
   if (!page || !Array.isArray(page.rows)) return blankPage();
   const rows = page.rows.slice(0, ROWS_PER_PAGE).map((row) => ({
@@ -139,24 +133,22 @@ function DateCell({ value, onChange }) {
           aria-label="Select date"
         />
       </div>
-      <span className="print-only">{display}</span>
+      <span className="print-only">{display || '\u00A0'}</span>
     </td>
   );
 }
 
 function Cell({ value, onChange, shaded, notes }) {
   if (notes) {
-    // const wordCount = countWords(value);
     return (
       <td className="notes-cell">
         <textarea
           className="notes-input screen-only"
           rows={1}
           value={value}
-          // placeholder={`Max ${MAX_NOTE_WORDS} words`}
           onChange={(e) => onChange(limitWords(e.target.value))}
         />
-        <span className="print-only notes-print">{value}</span>
+        <span className="print-only notes-print">{value || '\u00A0'}</span>
       </td>
     );
   }
@@ -170,7 +162,7 @@ function Cell({ value, onChange, shaded, notes }) {
         value={value}
         onChange={(e) => onChange(e.target.value)}
       />
-      <span className="print-only">{value}</span>
+      <span className="print-only">{value || '\u00A0'}</span>
     </td>
   );
 }
@@ -302,8 +294,7 @@ export default function DiabetesMonitoringChart() {
 
   const deletePage = () => {
     if (pageIds.length <= 1) return;
-    // eslint-disable-next-line no-restricted-globals
-    if (!confirm('Delete this page? This cannot be undone.')) return;
+    if (!window.confirm('Delete this page? This cannot be undone.')) return;
 
     const id = pageIds[current];
     const nextIds = pageIds.filter((_, i) => i !== current);
@@ -320,43 +311,33 @@ export default function DiabetesMonitoringChart() {
     setDownloading(true);
     chartAppRef.current?.classList.add('pdf-export-mode');
 
-    const patient = (page.patient || 'patient').trim().replace(/[^\w\s-]/g, '');
-    const month = (page.month || 'chart').trim().replace(/[^\w\s-]/g, '');
-    const filename = `diabetes-chart-${patient || 'patient'}-${month || 'chart'}.pdf`;
-
     try {
-      await new Promise((resolve) => {
-        requestAnimationFrame(() => requestAnimationFrame(resolve));
+      await new Promise((resolve) => setTimeout(resolve, 150));
+
+      const canvas = await html2canvas(sheet, {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: '#ffffff',
+        logging: false,
       });
 
-      const canvas = await html2pdf()
-        .set({
-          margin: 0,
-          html2canvas: {
-            scale: 2,
-            backgroundColor: '#ffffff',
-            useCORS: true,
-            width: PDF_SHEET_WIDTH,
-            height: PDF_SHEET_HEIGHT,
-            windowWidth: PDF_SHEET_WIDTH,
-            scrollX: 0,
-            scrollY: 0,
-          },
-        })
-        .from(sheet)
-        .toCanvas()
-        .get('canvas');
-
       const imgData = canvas.toDataURL('image/jpeg', 0.98);
-      const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
-      const pageWidth = pdf.internal.pageSize.getWidth();
-      const pageHeight = pdf.internal.pageSize.getHeight();
-      const margin = 5;
-      const contentWidth = pageWidth - margin * 2;
-      const contentHeight = pageHeight - margin * 2;
+      const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
 
-      pdf.addImage(imgData, 'JPEG', margin, margin, contentWidth, contentHeight);
-      pdf.save(filename);
+      const pdfWidth = pdf.internal.pageSize.getWidth();   // 210mm
+      const pdfHeight = pdf.internal.pageSize.getHeight(); // 297mm
+      const margin = 4; // 4mm margin
+      const printableWidth = pdfWidth - margin * 2;   // 202mm
+      const printableHeight = pdfHeight - margin * 2; // 289mm
+
+      // Scaled to fit exactly onto 1 A4 page
+      pdf.addImage(imgData, 'JPEG', margin, margin, printableWidth, printableHeight);
+
+      const patientName = (page.patient || 'patient').trim().replace(/[^\w\s-]/g, '');
+      const monthName = (page.month || 'chart').trim().replace(/[^\w\s-]/g, '');
+      pdf.save(`diabetes-chart-${patientName || 'patient'}-${monthName || 'chart'}.pdf`);
+    } catch (err) {
+      console.error('PDF export error:', err);
     } finally {
       chartAppRef.current?.classList.remove('pdf-export-mode');
       setDownloading(false);
@@ -411,7 +392,7 @@ export default function DiabetesMonitoringChart() {
               value={page.patient}
               onChange={(e) => updatePage((p) => ({ ...p, patient: e.target.value }))}
             />
-            <span className="print-only meta-print">{page.patient}</span>
+            <span className="print-only meta-print">{page.patient || '\u00A0'}</span>
           </label>
           <label>
             Month:
@@ -419,9 +400,8 @@ export default function DiabetesMonitoringChart() {
               className="screen-only"
               value={page.month}
               onChange={(e) => updatePage((p) => ({ ...p, month: e.target.value }))}
-            // placeholder="e.g. July 2026"
             />
-            <span className="print-only meta-print">{page.month}</span>
+            <span className="print-only meta-print">{page.month || '\u00A0'}</span>
           </label>
         </div>
 
